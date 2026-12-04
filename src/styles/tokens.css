@@ -1,0 +1,9 @@
+/* Design tokens — spec §5. No raw hex anywhere else in the codebase. */
+:root {
+  --surface-0: #05070d;
+  --surface-1: #0b0f1a;
+  --brand-blue: #0b38a9;
+  --brand-cream: #fcf9f2;
+  --rec-red: #e5322d;
+  --line: rgb(252 249 242 / 0.12);
+}

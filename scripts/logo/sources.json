@@ -1,0 +1,5 @@
+{
+  "symbol": { "png": "brand/transparent/11.png", "out": "public/brand/logo-symbol.svg" },
+  "wordmark": { "png": "brand/transparent/9.png", "out": "public/brand/logo-wordmark.svg" },
+  "full": { "png": "brand/transparent/13.png", "out": "public/brand/logo-full.svg" }
+}
