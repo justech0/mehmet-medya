@@ -1,0 +1,51 @@
+---
+import Brand from './Brand.astro';
+import Arrow from './Arrow.astro';
+---
+<section class="hero container" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <h1 id="hero-title">Fikirden<br />son kareye.</h1>
+    <p class="discipline">Reklam &amp; Prodüksiyon</p>
+    <div class="hero-actions">
+      <a href="#isler" class="button">Yaptığımız işler <Arrow direction="down" /></a>
+      <a href="#iletisim" class="text-link">İletişim <Arrow /></a>
+    </div>
+  </div>
+  <figure class="viewfinder" aria-label="Kadraj: dört M parçasıyla tamamlanan Mehmet Medya sembolü">
+    <div class="frame-top mono"><span class="rec"><i></i> REC</span><span>00:00:00:00</span></div>
+    <div class="symbol-stage"><Brand decorative eager /></div>
+    <span class="frame-line" aria-hidden="true"></span>
+    <figcaption class="frame-bottom mono"><span>KADRAJ</span><span>MM / 001</span></figcaption>
+    <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span>
+    <span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
+  </figure>
+  <div class="hero-foot"><span>Video Prodüksiyon · Sosyal Medya &amp; Meta · Web Sitesi</span><a href="#vizor" aria-label="Vizör bölümüne geç"><Arrow direction="down" /></a></div>
+</section>
+<style>
+  .hero { display: grid; grid-template-columns: 1.15fr 1fr; column-gap: var(--space-7); padding-top: var(--space-8); }
+  .hero-copy { align-self: center; padding-block: var(--space-8); }
+  .discipline { margin-top: var(--space-5); color: var(--text-muted); font-size: var(--text-lead); }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6); margin-top: var(--space-7); }
+  .viewfinder { position: relative; margin: 0; min-width: 0; min-height: 30rem; aspect-ratio: 1; background: var(--surface-1); }
+  .frame-top, .frame-bottom { position: absolute; inset-inline: var(--space-5); display: flex; justify-content: space-between; color: var(--text-muted); z-index: 1; }
+  .frame-top { top: var(--space-5); }
+  .frame-bottom { bottom: var(--space-5); }
+  .rec { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--brand-cream); }
+  .rec i { width: 0.375rem; height: 0.375rem; border-radius: 50%; background: var(--rec-red); }
+  .symbol-stage { position: absolute; width: 72%; inset: 14%; }
+  .frame-line { position: absolute; inset-inline: 0; top: 50%; height: 1px; background: var(--brand-blue); }
+  .corner { position: absolute; width: 1.25rem; height: 1.25rem; border-color: var(--line-strong); border-style: solid; }
+  .tl { top: 0; left: 0; border-width: 1px 0 0 1px; }.tr { top: 0; right: 0; border-width: 1px 1px 0 0; }
+  .bl { bottom: 0; left: 0; border-width: 0 0 1px 1px; }.br { bottom: 0; right: 0; border-width: 0 1px 1px 0; }
+  .hero-foot { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); margin-top: var(--space-8); padding-block: var(--space-4); font-size: var(--text-sm); color: var(--text-muted); }
+  .hero-foot a { display: grid; place-items: center; min-width: var(--control-min); min-height: var(--control-min); color: var(--brand-cream); }
+  @media (max-width: 75rem) { .viewfinder { min-height: 24rem; } }
+  @media (max-width: 48rem) {
+    .hero { grid-template-columns: 1fr; padding-top: var(--space-6); }
+    .hero-copy { padding-block: var(--space-5) var(--space-7); }
+    .viewfinder { width: 100%; aspect-ratio: 9 / 16; min-height: 0; }
+    .symbol-stage { width: 86%; inset: 50% 7% auto; transform: translateY(-50%); }
+    .hero-foot { margin-top: var(--space-5); gap: var(--space-4); }
+    .hero-foot > span { max-width: 28ch; }
+  }
+</style>

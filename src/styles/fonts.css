@@ -1,0 +1,5 @@
+/* Bundled by Vite and served from this site's origin. Both packages include
+   Latin Extended for Turkish; unicode-range avoids unused subset downloads.
+   Archivo standard includes BOTH wdth and wght in the same variable face. */
+@import '@fontsource-variable/archivo/standard.css';
+@import '@fontsource-variable/roboto-mono/wght.css';

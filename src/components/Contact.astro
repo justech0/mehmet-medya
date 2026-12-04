@@ -1,0 +1,35 @@
+---
+import Arrow from './Arrow.astro';
+---
+<section id="iletisim" class="container section contact" aria-labelledby="contact-title">
+  <h2 id="contact-title">Son kare sizin.</h2>
+  <div class="contact-body">
+    <a class="button" href="https://wa.me/905523049572">WhatsApp’tan yazın <Arrow /></a>
+    <div class="contact-details">
+      <a href="tel:+905523049572" class="phone">+90 552 304 95 72</a>
+      <p class="muted">İletişim formu hazırlanıyor. WhatsApp veya telefon üzerinden ulaşabilirsiniz.</p>
+    </div>
+  </div>
+  <div class="socials"><a href="https://www.instagram.com/mehmettmedya/" class="text-link">Instagram <span class="muted">@mehmettmedya</span><Arrow /></a><a href="https://x.com/Mehmettdayan" class="text-link">X <span class="muted">@Mehmettdayan</span><Arrow /></a></div>
+</section>
+<a class="mobile-contact" href="https://wa.me/905523049572">WhatsApp’tan yazın <Arrow /></a>
+<style>
+  .contact h2 { font-size: var(--text-display); max-width: 12ch; }
+  .contact-body { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: var(--space-8); margin-top: var(--space-7); }
+  .contact-body .button { justify-self: start; min-width: 15rem; }
+  .phone { display: inline-flex; align-items: center; min-height: var(--control-min); font-size: var(--text-h3); letter-spacing: -0.02em; text-decoration: none; }
+  .phone:hover { text-decoration: underline; }
+  .contact-details p { margin-top: var(--space-4); max-width: 38ch; font-size: var(--text-sm); }
+  .socials { display: flex; flex-wrap: wrap; column-gap: var(--space-8); margin-top: var(--space-8); padding-top: var(--space-5); border-top: 1px solid var(--line); }
+  .socials .text-link { text-decoration: none; }
+  .socials .text-link:hover { text-decoration: underline; }
+  .mobile-contact { display: none; }
+  @media (max-width: 48rem) {
+    .contact-body { grid-template-columns: 1fr; gap: var(--space-6); }
+    .phone { font-size: 1.65rem; }
+    .socials { flex-direction: column; gap: var(--space-3); margin-top: var(--space-7); }
+    .socials .text-link { justify-content: space-between; gap: var(--space-3); }
+    .mobile-contact { display: flex; align-items: center; justify-content: space-between; min-height: var(--space-8); position: fixed; bottom: 0; inset-inline: 0; z-index: var(--layer-mobile-contact); padding: var(--space-3) var(--gutter) calc(var(--space-3) + env(safe-area-inset-bottom)); background: var(--brand-cream); color: var(--surface-0); font-weight: 600; font-size: var(--text-sm); text-decoration: none; }
+    .mobile-contact:hover { background: var(--brand-blue); color: var(--brand-cream); }
+  }
+</style>
