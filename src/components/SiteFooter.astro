@@ -1,0 +1,10 @@
+---
+import Brand from './Brand.astro';
+---
+<footer class="container footer"><a href="#baslangic" aria-label="Mehmet Medya — başlangıca dön"><Brand variant="wordmark" decorative /></a><p class="muted">Reklam &amp; Prodüksiyon</p><a class="text-link muted" href="#baslangic">Başa dön</a></footer>
+<style>
+  .footer { padding-block: var(--space-6); border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); }
+  .footer > a { display: flex; align-items: center; min-height: var(--control-min); }
+  .footer p { font-size: var(--text-sm); }
+  @media (max-width: 48rem) { .footer { flex-wrap: wrap; }.footer p { order: 3; width: 100%; }.footer .text-link { margin-left: auto; } }
+</style>

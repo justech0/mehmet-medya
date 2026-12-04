@@ -1,0 +1,25 @@
+---
+import Brand from './Brand.astro';
+---
+<section id="hikaye" class="story section" aria-labelledby="story-title">
+  <div class="container story-layout">
+    <div class="story-copy"><h2 id="story-title">İki M,<br />tek kadraj.</h2><p>Üstte iki M, altta iki ters M.<br />Ortada, hepsini birleştiren kadraj.</p></div>
+    <div class="story-symbol"><Brand decorative /></div>
+    <ol aria-label="Logonun hikâyesi">
+      <li><span class="mono">01</span><h3>Fikir</h3><p>Üst M</p></li>
+      <li><span class="mono">02</span><h3>Görüntü</h3><p>Ters M</p></li>
+      <li><span class="mono">03</span><h3>Kadraj</h3><p>Birleştiren çizgi</p></li>
+    </ol>
+  </div>
+</section>
+<style>
+  .story { background: var(--brand-blue); }
+  .story-layout { display: grid; grid-template-columns: 1fr 0.8fr; align-items: center; gap: var(--space-8); }
+  .story-copy p { margin-top: var(--space-5); color: var(--text-muted); }
+  .story-symbol { width: min(100%, 21rem); justify-self: center; }
+  ol { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
+  li { border-top: 1px solid var(--line-strong); padding-top: var(--space-5); display: grid; grid-template-columns: auto 1fr; column-gap: var(--space-5); }
+  li .mono { padding-top: var(--space-2); color: var(--text-muted); }
+  li p { grid-column: 2; color: var(--text-muted); margin-top: var(--space-2); font-size: var(--text-sm); }
+  @media (max-width: 48rem) { .story-layout { grid-template-columns: 1fr; gap: var(--space-7); }.story-symbol { width: 12rem; }ol { grid-template-columns: 1fr; }li h3 { font-size: 1.75rem; } }
+</style>

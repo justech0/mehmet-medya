@@ -6,4 +6,52 @@
   --brand-cream: #fcf9f2;
   --rec-red: #e5322d;
   --line: rgb(252 249 242 / 0.12);
+
+  --text-muted: rgb(252 249 242 / 0.68);
+  --line-strong: rgb(252 249 242 / 0.32);
+  --surface-blue: rgb(11 56 169 / 0.16);
+  --menu-glass: rgb(5 7 13 / 0.94);
+  --focus: var(--brand-cream);
+
+  --font-sans: 'Archivo Variable', sans-serif;
+  --font-mono: 'Roboto Mono Variable', monospace;
+  --text-xs: 0.6875rem;
+  --text-sm: 0.8125rem;
+  --text-base: 1rem;
+  --text-lead: clamp(1.125rem, 1.6vw, 1.375rem);
+  --text-h3: clamp(1.5rem, 2.8vw, 2.5rem);
+  --text-h2: clamp(2.5rem, 5.8vw, 5rem);
+  --text-display: clamp(3.5rem, 7.5vw, 6rem);
+  --leading-body: 1.65;
+  --leading-heading: 1.05;
+  --tracking-heading: -0.035em;
+  --width-body: 100%;
+  --width-heading: 112%;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 9rem;
+  --gutter: clamp(1.25rem, 4.45vw, 5rem);
+  --section-space: clamp(4rem, 8vw, 8rem);
+  --content-max: 90rem;
+  --measure: 68ch;
+  --control-min: 2.75rem;
+  --header-height: 5rem;
+
+  /* CSS custom properties cannot be used in native media conditions.
+     Mirror these named values in @media: compact 48rem, wide 75rem.
+     Viewport checks: 390px (compact), 1024px (medium), 1440px (wide). */
+  --breakpoint-compact: 48rem;
+  --breakpoint-wide: 75rem;
+  --duration-fast: 160ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --layer-menu: 10;
+  --layer-mobile-contact: 20;
 }

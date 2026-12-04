@@ -1,0 +1,16 @@
+---
+interface Props { variant?: 'symbol' | 'wordmark'; decorative?: boolean; eager?: boolean }
+const { variant = 'symbol', decorative = false, eager = false } = Astro.props;
+---
+<span class:list={['brand', variant]}>
+  <img src={`/brand/logo-${variant}.svg`} alt={decorative ? '' : 'Mehmet Medya'} width="3000" height="3000" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+</span>
+<style>
+  /* Crop only the source canvas's transparent margins; original SVGs stay intact. */
+  .brand { display: block; position: relative; overflow: hidden; }
+  .brand img { max-width: none; position: absolute; }
+  .symbol { width: 100%; aspect-ratio: 1186 / 1158; }
+  .symbol img { width: 252.951%; top: -79.534%; left: -76.476%; }
+  .wordmark { width: 10.5rem; height: 2rem; }
+  .wordmark img { width: 183.711%; top: 50%; left: -41.825%; transform: translateY(-50%); }
+</style>
