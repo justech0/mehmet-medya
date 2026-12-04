@@ -1,0 +1,70 @@
+---
+import Panel from '../../layouts/Panel.astro';
+import { adminCsrf, adminForm, saveWorkForm, displayError } from '../../server/admin';
+import { repository, workService } from '../../server/runtime';
+import { integer } from '../../server/validation';
+import type { Work } from '../../server/types';
+export const prerender = false;
+let error = '';
+let works: Work[] = [];
+let edit: Work | undefined;
+try {
+  if (Astro.request.method === 'POST') {
+    let result;
+    if (Astro.url.searchParams.get('action') === 'delete') {
+      const input = await adminForm(Astro);
+      result = await workService().remove(integer(String(input.id)));
+    } else { result = await saveWorkForm(Astro); }
+    return Astro.redirect(`/admin/works?saved=${result.snapshotUpdated ? 'yes' : 'snapshot'}`, 303);
+  }
+  works = await repository().works();
+  const requested = Astro.url.searchParams.get('id');
+  if (requested) {
+    const id = integer(requested);
+    edit = works.find(work => work.id === id);
+    if (!edit) { Astro.response.status = 404; error = 'Bu iş bulunamadı.'; }
+  }
+} catch (cause) { const result = displayError(cause); Astro.response.status = result.status; error = result.message; }
+const csrf = adminCsrf(Astro);
+---
+<Panel title="İşler" admin>
+  <h1>İşler</h1>
+  {error && <p class="notice" role="alert">{error} Formdaki bilgiler kaydedilmedi; yeniden girmeden önce mevcut kaydı kontrol edin.</p>}
+  {Astro.url.searchParams.get('saved') === 'yes' && <p class="notice" role="status">Değişiklik kaydedildi.</p>}
+  {Astro.url.searchParams.get('saved') === 'snapshot' && <p class="notice" role="alert">DB kaydı tamamlandı, yedek liste yenilenemedi. Yeniden kaydederek deneyin veya sunucu disk izinlerini kontrol edin.</p>}
+  <a href="/admin/works#editor" class="button">Yeni iş ekle</a>
+  {works.length === 0 && !error && <p>Henüz iş eklenmedi. İlk işinizi aşağıdaki formdan ekleyin.</p>}
+  <ul class="list">
+    {works.map(work => <li>
+      <div class="row"><div><h2>{work.title}</h2><p class="quiet">{work.client} · {work.year} · {work.category} · {work.is_published ? 'Yayında' : 'Taslak'} · Sıra: {work.sort_order}</p></div><a href={`/admin/works?id=${work.id}#editor`}>Düzenle</a></div>
+      <details><summary>İşi sil</summary><p>“{work.title}” kaydı kalıcı olarak silinecek.</p><form method="post" action="/admin/works?action=delete"><input type="hidden" name="csrf" value={csrf} /><input type="hidden" name="id" value={work.id} /><button type="submit">Kalıcı olarak sil</button></form></details>
+    </li>)}
+  </ul>
+  <section id="editor" class="narrow">
+    <h2>{edit ? 'İşi düzenle' : 'Yeni iş'}</h2>
+    <form method="post" action="/admin/works" enctype="multipart/form-data">
+      <input type="hidden" name="csrf" value={csrf} />
+      {edit && <input type="hidden" name="id" value={edit.id} />}
+      <input type="hidden" name="poster_path" value={edit?.poster_path ?? ''} />
+      <input type="hidden" name="preview_path" value={edit?.preview_path ?? ''} />
+      <label>İşin adı<input name="title" value={edit?.title} maxlength="200" required /></label>
+      <label>Kısa adres<input name="slug" value={edit?.slug} pattern="[a-z0-9]+(-[a-z0-9]+)*" maxlength="160" required aria-describedby="slug-help" /><span id="slug-help" class="quiet">Küçük Latin harfleri, rakam ve tire. Örnek: is-adi</span></label>
+      <label>Müşteri<input name="client" value={edit?.client} maxlength="200" required /></label>
+      <div class="columns">
+        <label>Kategori<select name="category" required>{[['reklam','Reklam'],['drone','Drone'],['sosyal','Sosyal medya'],['web','Web']].map(([value,label]) => <option value={value} selected={edit?.category === value}>{label}</option>)}</select></label>
+        <label>Yıl<input type="number" name="year" value={edit?.year ?? new Date().getFullYear()} min="1900" max="2100" required /></label>
+      </div>
+      <label>Kısa açıklama<textarea name="summary" maxlength="5000" required>{edit?.summary}</textarea></label>
+      <label>Ekip / rol<textarea name="credits" maxlength="5000">{edit?.credits}</textarea></label>
+      <label>Poster {edit ? '(boş bırakırsanız mevcut görsel korunur)' : ''}<input type="file" name="poster" accept="image/avif,image/webp,image/jpeg,image/png" required={!edit} /><span class="quiet">AVIF, WebP, JPG veya PNG; en fazla 5 MB.</span></label>
+      <label>Önizleme klibi<input type="file" name="preview" accept="video/mp4,video/webm" /><span class="quiet">MP4 (H.264) veya WebM; en fazla 10 MB. F5'te hazırlanmış, 10 saniyeyi ve 720p'yi aşmayan klip yükleyin.</span></label>
+      <label>Tam video bağlantısı (isteğe bağlı)<input type="url" name="video_url" value={edit?.video_url} maxlength="500" placeholder="https://…" /></label>
+      <div class="columns">
+        <label>Timeline süresi (saniye)<input type="number" name="duration_s" value={edit?.duration_s ?? 8} min="1" max="3600" required /></label>
+        <label>Sıralama<input type="number" name="sort_order" value={edit?.sort_order ?? 0} min="0" max="4294967295" required /><span class="quiet">Küçük sayı önce görünür.</span></label>
+      </div>
+      <label class="check"><input type="checkbox" name="is_published" checked={Boolean(edit?.is_published)} /><span>Yayınla</span></label>
+      <button type="submit">{edit ? 'Değişiklikleri kaydet' : 'İşi kaydet'}</button>
+    </form>
+  </section>
+</Panel>

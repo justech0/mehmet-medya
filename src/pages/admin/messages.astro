@@ -1,0 +1,33 @@
+---
+import Panel from '../../layouts/Panel.astro';
+import { adminCsrf, adminForm, displayError } from '../../server/admin';
+import { repository } from '../../server/runtime';
+import { integer } from '../../server/validation';
+import type { Message } from '../../server/types';
+export const prerender = false;
+let messages: Message[] = [];
+let error = '';
+try {
+  if (Astro.request.method === 'POST') {
+    const input = await adminForm(Astro);
+    await repository().markRead(integer(String(input.id)));
+    return Astro.redirect('/admin/messages', 303);
+  }
+  const before = Astro.url.searchParams.get('before');
+  messages = await repository().messages(before ? integer(before) : undefined);
+} catch (cause) { const result = displayError(cause); Astro.response.status = result.status; error = result.message; }
+const csrf = adminCsrf(Astro);
+---
+<Panel title="Mesajlar" admin>
+  <h1>Mesajlar</h1>
+  {error && <p class="notice" role="alert">{error}</p>}
+  {!messages.length && !error && <p>Gösterilecek mesaj yok.</p>}
+  {messages.map(message => <article class="message">
+    <div class="row"><h2>{message.name}</h2><span>{message.is_read ? 'Okundu' : 'Yeni mesaj'}</span></div>
+    <p><a href={`mailto:${message.email}`}>{message.email}</a>{message.phone && <> · {message.phone}</>}</p>
+    <p>{message.company} · {message.service} · {new Date(message.created_at).toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul' })}</p>
+    <p class="message-body">{message.message}</p>
+    {!message.is_read && <form method="post" action="/admin/messages"><input type="hidden" name="csrf" value={csrf} /><input type="hidden" name="id" value={message.id} /><button type="submit">Okundu olarak işaretle</button></form>}
+  </article>)}
+  {messages.length === 50 && <a href={`/admin/messages?before=${messages.at(-1)!.id}`}>Önceki mesajlar</a>}
+</Panel>

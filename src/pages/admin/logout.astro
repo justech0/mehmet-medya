@@ -1,0 +1,17 @@
+---
+import Panel from '../../layouts/Panel.astro';
+import { adminCsrf, adminForm } from '../../server/admin';
+import { auth } from '../../server/runtime';
+import { SESSION_COOKIE, sessionOptions } from '../../server/security';
+export const prerender = false;
+if (Astro.request.method === 'POST') {
+  await adminForm(Astro);
+  await auth().logout(Astro.cookies.get(SESSION_COOKIE)?.value);
+  Astro.cookies.delete(SESSION_COOKIE, sessionOptions);
+  return Astro.redirect('/admin', 303);
+}
+---
+<Panel title="Çıkış" admin>
+  <div class="narrow"><h1>Oturumu kapat</h1>
+  <form method="post" action="/admin/logout"><input type="hidden" name="csrf" value={adminCsrf(Astro)} /><button type="submit">Çıkış yap</button></form></div>
+</Panel>

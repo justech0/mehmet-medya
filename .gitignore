@@ -5,6 +5,10 @@ dist
 
 # dependencies
 node_modules
+.cache/
+var/
+.playwright-cli/
+.impeccable/
 
 # logs
 npm-debug.log*

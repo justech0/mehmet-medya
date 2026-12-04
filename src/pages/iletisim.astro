@@ -1,0 +1,37 @@
+---
+import Panel from '../layouts/Panel.astro';
+import { contactAction } from '../server/contact-action';
+export const prerender = false;
+let message = Astro.url.searchParams.get('saved') === 'yes' ? 'Mesajınız kaydedildi. Teşekkür ederiz.' : '';
+let values: Record<string, FormDataEntryValue> = {};
+if (Astro.request.method === 'POST') {
+  const result = await contactAction(Astro);
+  if (result.saved) return Astro.redirect('/iletisim?saved=yes', 303);
+  Astro.response.status = result.status;
+  message = result.message;
+  values = result.values;
+}
+const value = (key: string) => typeof values[key] === 'string' ? values[key] as string : '';
+const failed = (Astro.response.status ?? 200) >= 400;
+---
+<Panel title="İletişim">
+  <div class="narrow">
+    <h1>Son kare sizin.</h1>
+    <p>Projenizi anlatın. Video prodüksiyon, sosyal medya veya web sitesi için görüşelim.</p>
+    <p><a href="https://wa.me/905523049572">WhatsApp’tan yazın</a> · <a href="tel:+905523049572">+90 552 304 95 72</a> · <a href="https://www.instagram.com/mehmettmedya/">Instagram</a></p>
+    {message && <div class="notice" role={failed ? 'alert' : 'status'}><p>{message}</p>{failed && <a href="https://wa.me/905523049572">WhatsApp üzerinden ulaşın</a>}</div>}
+    <form method="post" action="/iletisim">
+      <label class="trap" aria-hidden="true">Web siteniz<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+      <label>Adınız<input name="name" autocomplete="name" maxlength="100" value={value('name')} required /></label>
+      <label>E-posta<input type="email" name="email" autocomplete="email" maxlength="254" value={value('email')} required /></label>
+      <div class="columns">
+        <label>Telefon (isteğe bağlı)<input type="tel" name="phone" autocomplete="tel" maxlength="30" value={value('phone')} /></label>
+        <label>Firma (isteğe bağlı)<input name="company" autocomplete="organization" maxlength="160" value={value('company')} /></label>
+      </div>
+      <label>Hizmet<select name="service" required><option value="">Seçin</option>{[['video','Video Prodüksiyon'],['sosyal','Sosyal Medya & Meta'],['web','Web Sitesi']].map(([key,label]) => <option value={key} selected={value('service') === key}>{label}</option>)}</select></label>
+      <label>Mesajınız<textarea name="message" maxlength="5000" required>{value('message')}</textarea></label>
+      <label class="check"><input type="checkbox" name="kvkk_consent" required checked={value('kvkk_consent') === 'on'} /><span><a href="/kvkk">KVKK aydınlatma metnini</a> okudum, iletişim talebim için bilgilerimin işlenmesini onaylıyorum.</span></label>
+      <button type="submit">Mesajı gönder</button>
+    </form>
+  </div>
+</Panel>

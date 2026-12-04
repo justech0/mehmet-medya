@@ -11,16 +11,27 @@
     "preview": "astro preview",
     "astro": "astro",
     "test": "vitest run",
-    "logo:build": "node scripts/logo/trace.mjs"
+    "logo:build": "node scripts/logo/trace.mjs",
+    "db:migrate": "node --env-file-if-exists=.env scripts/db/migrate.mjs",
+    "admin:create": "node --env-file-if-exists=.env scripts/db/create-admin.mjs",
+    "db:cleanup": "node --env-file-if-exists=.env scripts/db/cleanup.mjs"
   },
   "dependencies": {
     "@astrojs/node": "^11.1.15",
-    "astro": "^7.4.14"
+    "argon2": "^0.45.2",
+    "astro": "^7.4.14",
+    "file-type": "^22.3.0",
+    "mysql2": "^3.26.1",
+    "nodemailer": "^10.6.3"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
     "@resvg/resvg-js": "^2.6.2",
+    "@types/node": "^26.6.11",
+    "@types/nodemailer": "^8.0.2",
     "potrace": "^2.1.8",
     "sharp": "^0.35.6",
+    "typescript": "^6.0.3",
     "vitest": "^5.1.2"
   }
 }

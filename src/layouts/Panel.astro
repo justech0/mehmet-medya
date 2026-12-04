@@ -1,0 +1,27 @@
+---
+import '../styles/tokens.css';
+import '../styles/forms.css';
+interface Props { title: string; admin?: boolean }
+const { title, admin = false } = Astro.props;
+---
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title} — Mehmet Medya</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">İçeriğe geç</a>
+    <header>
+      <a href="/" class="brand">mehmet medya</a>
+      <nav aria-label={admin ? 'Yönetim' : 'Site'}>
+        {admin ? <><a href="/admin/works">İşler</a><a href="/admin/messages">Mesajlar</a><a href="/admin/logout">Çıkış</a></> : <a href="/iletisim">İletişim</a>}
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>Mehmet Medya — Reklam &amp; Prodüksiyon</footer>
+  </body>
+</html>

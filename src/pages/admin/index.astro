@@ -1,0 +1,49 @@
+---
+import { randomBytes } from 'node:crypto';
+import Panel from '../../layouts/Panel.astro';
+import { auth, secret } from '../../server/runtime';
+import { LOGIN_COOKIE, SESSION_COOKIE, sessionOptions, seal, unseal, csrfToken, verifyCsrf } from '../../server/security';
+import { fields, readForm, HttpError } from '../../server/http';
+import { displayError } from '../../server/admin';
+import { text } from '../../server/validation';
+import { clientIp } from '../../server/client-ip';
+export const prerender = false;
+if (Astro.locals.session) return Astro.redirect('/admin/works', 303);
+let error = '';
+let token = '';
+try {
+  const key = secret();
+  if (Astro.request.method === 'POST') {
+    const input = fields(await readForm(Astro.request));
+    const challenge = unseal(Astro.cookies.get(LOGIN_COOKIE)?.value, key);
+    if (!challenge || !/^[a-f0-9]{64}:\d+$/.test(challenge) || Number(challenge.split(':')[1]) < Date.now() || typeof input.csrf !== 'string' || !verifyCsrf(input.csrf, challenge, key)) throw new HttpError(403, 'Giriş formunun süresi doldu. Tekrar deneyin.');
+    if (typeof input.password !== 'string') throw new HttpError(401, 'E-posta veya şifre hatalı.');
+    const cookie = await auth().login(text(input, 'email', 254, true), input.password, clientIp(Astro.request, Astro.clientAddress));
+    Astro.cookies.set(SESSION_COOKIE, cookie, { ...sessionOptions, maxAge: 8 * 3600 });
+    Astro.cookies.delete(LOGIN_COOKIE, sessionOptions);
+    return Astro.redirect('/admin/works', 303);
+  }
+} catch (cause) {
+  const result = displayError(cause);
+  Astro.response.status = result.status;
+  error = result.message;
+}
+try {
+  const challenge = `${randomBytes(32).toString('hex')}:${Date.now() + 900_000}`;
+  token = csrfToken(challenge, secret());
+  Astro.cookies.set(LOGIN_COOKIE, seal(challenge, secret()), { ...sessionOptions, maxAge: 900 });
+} catch { Astro.response.status = 503; error = 'Yönetim henüz yapılandırılmadı. Lütfen daha sonra tekrar deneyin.'; }
+---
+<Panel title="Yönetim girişi">
+  <div class="narrow">
+    <h1>Yönetim girişi</h1>
+    <p>İşleri yayınlayın, gelen mesajları okuyun.</p>
+    {error && <p class="notice" role="alert">{error}</p>}
+    {token && <form method="post" action="/admin">
+      <input type="hidden" name="csrf" value={token} />
+      <label>E-posta<input name="email" type="email" autocomplete="username" maxlength="254" required /></label>
+      <label>Şifre<input name="password" type="password" autocomplete="current-password" maxlength="256" required /></label>
+      <button type="submit">Giriş yap</button>
+    </form>}
+  </div>
+</Panel>
