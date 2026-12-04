@@ -1,0 +1,37 @@
+---
+import Arrow from './Arrow.astro';
+const tracks = [{ code: 'V1', name: 'Reklam' }, { code: 'V2', name: 'Drone' }, { code: 'V3', name: 'Sosyal Medya' }, { code: 'V4', name: 'Web' }];
+---
+<section id="isler" class="works section" aria-labelledby="works-title">
+  <div class="container">
+    <div class="section-heading"><h2 id="works-title">Yaptığımız işler</h2><p class="muted">Kurgu masası</p></div>
+    <div class="edit-desk">
+      <div class="empty-preview"><p>İşler yakında bu kadrajda.</p><a href="https://www.instagram.com/mehmettmedya/" class="text-link">Instagram’da incele <Arrow /></a></div>
+      <div class="timeline" aria-label="İş kategorileri; henüz yayınlanmış iş yok">
+        <div class="ruler mono" aria-hidden="true"><span>00:00</span><span>00:10</span><span>00:20</span><span>00:30</span></div>
+        <ul class="tracks">
+          {tracks.map((track) => <li><span class="track-label"><span class="mono muted">{track.code}</span><span>{track.name}</span></span><span class="track-empty" aria-hidden="true"></span><span class="sr-only">: Henüz yayınlanmış iş yok.</span></li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .works { background: var(--surface-1); border-block: 1px solid var(--line); }
+  .edit-desk { border: 1px solid var(--line-strong); }
+  .empty-preview { min-height: 15rem; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: var(--space-4); padding: var(--space-6); text-align: center; background: var(--surface-0); }
+  .empty-preview p { font-size: var(--text-lead); }
+  .timeline { position: relative; }
+  .ruler { padding: var(--space-3) var(--space-5) var(--space-3) 12rem; display: flex; justify-content: space-between; border-block: 1px solid var(--line); color: var(--text-muted); }
+  .tracks li { display: grid; grid-template-columns: 11rem 1fr; min-height: 4.5rem; border-bottom: 1px solid var(--line); }
+  .tracks li:last-child { border-bottom: 0; }
+  .track-label { display: flex; align-items: center; gap: var(--space-4); padding-inline: var(--space-5); font-size: var(--text-sm); border-right: 1px solid var(--line); }
+  .track-empty { margin: var(--space-3); border: 1px dashed var(--line); background: var(--surface-blue); }
+  @media (max-width: 48rem) {
+    .empty-preview { padding: var(--space-6) var(--space-4); }
+    .ruler { padding-inline: var(--space-4); }
+    .tracks li { display: grid; grid-template-columns: 1fr; min-height: 7rem; }
+    .track-label { padding: var(--space-4); gap: var(--space-3); border-right: 0; }
+    .track-empty { flex: 1; margin-top: 0; }
+  }
+</style>

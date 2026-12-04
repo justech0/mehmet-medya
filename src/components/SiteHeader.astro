@@ -1,0 +1,28 @@
+---
+import Brand from './Brand.astro';
+import Arrow from './Arrow.astro';
+---
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#baslangic" class="brand-link" aria-label="Mehmet Medya — başlangıç"><Brand variant="wordmark" decorative eager /></a>
+    <nav aria-label="Ana menü">
+      <a href="#isler">İşler</a>
+      <a href="#hizmetler">Hizmetler</a>
+      <a href="#hikaye" class="story-link">Hikâye</a>
+      <a href="#iletisim" class="contact-link">İletişim <Arrow /></a>
+    </nav>
+  </div>
+</header>
+<style>
+  .site-header { position: sticky; top: 0; z-index: var(--layer-menu); background: var(--menu-glass); border-bottom: 1px solid var(--line); }
+  .header-inner { min-height: var(--header-height); display: flex; justify-content: space-between; align-items: center; gap: var(--space-6); }
+  .brand-link { display: grid; align-items: center; min-height: var(--control-min); }
+  nav { display: flex; align-items: center; gap: var(--space-7); }
+  nav a { display: inline-flex; align-items: center; gap: var(--space-4); min-height: var(--control-min); font-size: var(--text-sm); text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  @media (max-width: 48rem) {
+    .header-inner { flex-wrap: wrap; gap: 0; padding-block: var(--space-3); }
+    nav { width: 100%; justify-content: space-between; gap: var(--space-4); }
+    .contact-link { margin-left: auto; }
+  }
+</style>

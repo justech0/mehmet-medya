@@ -1,0 +1,35 @@
+---
+const services = [
+  { title: 'Video Prodüksiyon', items: ['Reklam filmi', 'Kurumsal tanıtım', 'Drone / FPV çekim', 'Kurgu ve post prodüksiyon'] },
+  { title: 'Sosyal Medya & Meta', items: ['İçerik üretimi (Reels / kısa video)', 'Hesap yönetimi', 'Meta (Facebook / Instagram) reklam yönetimi'] },
+  { title: 'Web Sitesi', items: ['Tasarım ve geliştirme'] },
+];
+---
+<section id="hizmetler" class="container section" aria-labelledby="services-title">
+  <div class="section-heading"><h2 id="services-title">Hizmetler</h2><p class="muted">Fikirden son kareye.</p></div>
+  <div class="service-bins">
+    {services.map((service, i) => (
+      <details open={i === 0}>
+        <summary>
+          <svg class="folder" width="28" height="24" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M2 20V4h9l3 3h12v13H2Z" /></svg>
+          <h3>{service.title}</h3>
+          <svg class="plus" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14" /><path class="vertical" d="M12 5v14" /></svg>
+        </summary>
+        <ul>{service.items.map((item) => <li>{item}</li>)}</ul>
+      </details>
+    ))}
+  </div>
+</section>
+<style>
+  details { border-top: 1px solid var(--line-strong); }
+  details:last-child { border-bottom: 1px solid var(--line-strong); }
+  summary { display: flex; align-items: center; gap: var(--space-5); padding-block: var(--space-6); cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover h3 { text-decoration: underline; text-underline-offset: 0.15em; }
+  .folder { flex-shrink: 0; color: var(--text-muted); }
+  .plus { margin-left: auto; flex-shrink: 0; }
+  details[open] .vertical { display: none; }
+  ul { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4) var(--space-6); padding: 0 var(--space-7) var(--space-6) calc(28px + var(--space-5)); color: var(--text-muted); }
+  li::before { content: '/'; margin-right: var(--space-3); color: var(--line-strong); }
+  @media (max-width: 48rem) { summary { gap: var(--space-4); } summary h3 { font-size: 1.375rem; } ul { grid-template-columns: 1fr; padding-left: 0; padding-right: 0; } }
+</style>

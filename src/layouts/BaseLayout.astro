@@ -1,0 +1,16 @@
+---
+import '../styles/global.css';
+interface Props { title?: string; description?: string }
+const { title = 'Mehmet Medya — Reklam & Prodüksiyon', description = 'Fikirden son kareye. Video prodüksiyon, sosyal medya & Meta reklam yönetimi, web sitesi tasarım ve geliştirme. Mehmet Medya.' } = Astro.props;
+---
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body id="baslangic"><a class="skip-link" href="#icerik">İçeriğe geç</a><slot /></body>
+</html>

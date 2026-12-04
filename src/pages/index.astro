@@ -1,29 +1,24 @@
 ---
-import '../styles/tokens.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Hero from '../components/Hero.astro';
+import Showreel from '../components/Showreel.astro';
+import Works from '../components/Works.astro';
+import Services from '../components/Services.astro';
+import Story from '../components/Story.astro';
+import Contact from '../components/Contact.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 export const prerender = true;
 ---
-<html lang="tr">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Mehmet Medya — Reklam & Prodüksiyon</title>
-  </head>
-  <body>
-    <main>
-      <h1>Fikirden son kareye.</h1>
-    </main>
-  </body>
-</html>
-
-<style>
-  body {
-    margin: 0;
-    min-height: 100vh;
-    display: grid;
-    place-items: center;
-    background: var(--surface-0);
-    color: var(--brand-cream);
-    font-family: system-ui, sans-serif;
-  }
-</style>
+<BaseLayout>
+  <SiteHeader />
+  <main id="icerik" tabindex="-1">
+    <Hero />
+    <Showreel />
+    <Works />
+    <Services />
+    <Story />
+    <Contact />
+  </main>
+  <SiteFooter />
+</BaseLayout>
