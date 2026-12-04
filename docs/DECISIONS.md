@@ -24,3 +24,9 @@ Bu belge Mehmet Medya sitesinde alınan temel teknik kararları, tarihlerini ve 
 
 - **Karar:** Çok modelli iş bölümünde **Claude** ana orkestratör, mimar ve birincil kodcu olarak konumlandırıldı; **Codex (`codex exec`)** bağımsız kod/diff incelemesi ile Faz F4 (DB, admin panel, form, e-posta) geliştirmesini, **Antigravity (`agy -p`)** ise QA, tarayıcı/mobil doğrulama, yayın ve ufak görevleri üstlenir.
 - **Neden:** Tek bir mimari vizyonu ve tasarım kalitesini korurken hesap kotalarını dengeli kullanmak, F4 arka uç işini paralel branch'te ilerletmek ve `main`'e birleştirme öncesi farklı modelle çapraz inceleme (Spec §8.5) kuralını uygulamak.
+
+## 2026-12-04 — Wordmark izleme: 2x en-yakın-komşu maske
+
+- **Karar:** Wordmark (`brand/transparent/9.png`) maskesi 2x en-yakın-komşu büyütülüp izlenir (Codex önerisi). IoU 1.0.
+- **Neden:** Düz kenar izleme ince mavi konturda 0.989'da kaldı, eğri ve 2x yumuşak büyütme daha kötüydü. Bedeli: kenarlar yarım piksel basamaklı; ekranda görünmez, wordmark 3D'de kullanılmaz.
+
