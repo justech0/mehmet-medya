@@ -23,9 +23,18 @@ describe('logo SVG fidelity', () => {
   it('symbol keeps the four M parts and the frame line as separate groups', () => {
     const svg = readFileSync(join(root, sources.symbol.out), 'utf8');
     for (const id of ['m-top-left', 'm-top-right', 'm-bottom-left', 'm-bottom-right', 'frame-line']) {
-      expect(svg).toContain(`id="${id}"`);
+      // Each group must carry its own geometry, not be an empty placeholder.
+      const group = svg.match(new RegExp(`<g id="${id}">(.*?)</g></g>`))?.[1] ?? '';
+      expect(group, id).toMatch(/<path d="M/);
     }
   });
+
+  it('parallel tracing gives the same output as sequential', async () => {
+    const { traceLogo } = await import('../../scripts/logo/trace.mjs');
+    const sequential = await traceLogo('symbol');
+    const [parallel] = await Promise.all([traceLogo('symbol'), traceLogo('full')]);
+    expect(parallel).toBe(sequential);
+  }, 120_000);
 
   it('anti-aliased pixels split at alpha 128', () => {
     expect(classifyPixel(0x0b, 0x38, 0xa9, 127)).toBe('none');

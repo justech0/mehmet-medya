@@ -14,7 +14,6 @@ const CURVE_ALPHA = Number(process.env.LOGO_ALPHA ?? 0);
 // Symbol is pure polygons (corners only). Wordmark letters are rounded, so they keep curves.
 const STRAIGHT = { turdSize: 2, alphaMax: 0, optCurve: false, threshold: 128, blackOnWhite: true };
 const CURVED = { turdSize: 2, alphaMax: CURVE_ALPHA, optCurve: true, optTolerance: 0.1, threshold: 128, blackOnWhite: true };
-let TRACE_OPTS = STRAIGHT;
 const SILHOUETTE = (process.env.LOGO_SILHOUETTE ?? '1') === '1';
 
 /** Black-on-white PNG of the pixels where keep(index) is true. */
@@ -28,10 +27,10 @@ function maskPng(width, height, keep, scale = 1) {
     .png().toBuffer();
 }
 
-function tracePath(png, fill) {
+function tracePath(png, fill, opts) {
   return new Promise((resolve, reject) => {
     const tracer = new potrace.Potrace();
-    tracer.setParameters(TRACE_OPTS);
+    tracer.setParameters(opts);
     tracer.loadImage(png, (err) => (err ? reject(err) : resolve(tracer.getPathTag(fill))));
   });
 }
@@ -43,7 +42,7 @@ function tracePath(png, fill) {
  * preserves its pixel boundaries while reducing potrace's fitting error;
  * coordinates are scaled back by the caller by SCALE * maskScale.
  */
-async function regionPaths(hi, inRegion, maskScale = 1) {
+async function regionPaths(hi, inRegion, opts, maskScale = 1) {
   const { classes, width, height } = hi;
   const parts = [];
   for (const code of [1, 2]) {
@@ -54,7 +53,7 @@ async function regionPaths(hi, inRegion, maskScale = 1) {
       if (hit) any = true;
       return hit;
     }, maskScale);
-    if (any) parts.push(await tracePath(png, FILL[code]));
+    if (any) parts.push(await tracePath(png, FILL[code], opts));
   }
   return parts.join('');
 }
@@ -110,14 +109,15 @@ export async function traceLogo(name) {
   const { png } = sources[name];
   const { data, width, height } = await loadPngRgba(join(root, png));
   const classes = classMap(data);
-  TRACE_OPTS = name === 'symbol' ? STRAIGHT : CURVED;
+  // Per-call options (no module state), so parallel traceLogo calls cannot interfere.
+  const opts = name === 'symbol' ? STRAIGHT : CURVED;
   const hi = await hiResClasses(join(root, png), width, height);
 
   if (name !== 'symbol') {
     // Potrace's native-pixel polygon fit loses too much of the wordmark's thin
     // blue outline. Trace a 2x nearest-neighbour mask and restore its scale.
     const maskScale = name === 'wordmark' ? 2 : 1;
-    return svgDoc(width, height, `<g id="${name}">${scaled(await regionPaths(hi, () => true, maskScale), SCALE * maskScale)}</g>`);
+    return svgDoc(width, height, `<g id="${name}">${scaled(await regionPaths(hi, () => true, opts, maskScale), SCALE * maskScale)}</g>`);
   }
 
   // Band and split lines are found at 1x, then mapped to hi-res pixel space.
@@ -137,9 +137,9 @@ export async function traceLogo(name) {
     ['m-bottom-left', false, true],
     ['m-bottom-right', false, false],
   ]) {
-    body += `<g id="${id}">${scaled(await regionPaths(hi, quad(top, left)))}</g>`;
+    body += `<g id="${id}">${scaled(await regionPaths(hi, quad(top, left), opts))}</g>`;
   }
-  body += `<g id="frame-line">${scaled(await regionPaths(hi, inBand))}</g>`;
+  body += `<g id="frame-line">${scaled(await regionPaths(hi, inBand, opts))}</g>`;
   return svgDoc(width, height, body);
 }
 
